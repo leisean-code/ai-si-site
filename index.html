@@ -14,7 +14,10 @@ h2{font-size:18px;margin:28px 0 10px;border-bottom:1px solid #eee;padding-bottom
 .card:hover{border-color:#888}
 .card b{display:block;font-size:15px}
 .card span{display:block;font-size:13px;color:#666;word-break:break-all}
-.card a{display:block;color:#06c;font-size:14px;margin-top:4px}
+.node{border:1px solid #ddd;border-radius:10px;padding:12px 14px;margin:10px 0}
+.node b{display:block;font-size:15px}
+.node code{display:block;word-break:break-all;font-size:13px;color:#333;margin:6px 0}
+.node button{font-size:14px;padding:6px 12px;cursor:pointer}
 .note{font-size:13px;color:#666}
 .tag{font-size:12px;color:#b00}
 </style>
@@ -36,12 +39,13 @@ h2{font-size:18px;margin:28px 0 10px;border-bottom:1px solid #eee;padding-bottom
 <a class="card" href="https://dash.cloudflare.com"><b>Cloudflare</b><span>域名与隧道</span></a>
 </div>
 
-<h2>订阅</h2>
-<div class="grid">
-<div class="card"><b>节点订阅</b><span>edgetunnel 三节点</span><a href="sub://aHR0cHM6Ly9zZWFuLXN1Yi5wYWdlcy5kZXYvc3ViLnR4dA==">一键导入小火箭</a><span>https://sean-sub.pages.dev/sub.txt</span></div>
-<div class="card"><b>Cloady 订阅</b><span>主节点</span><a href="sub://aHR0cHM6Ly9zZWFuLXN1Yi5wYWdlcy5kZXYvY2xvYWR5LXN1Yi50eHQ=">一键导入小火箭</a><span>https://sean-sub.pages.dev/cloady-sub.txt</span></div>
-<a class="card" href="https://sean-sub.pages.dev/clash.yaml"><b>Clash 配置</b><span>节点 + PROXY 选择组</span></a>
-</div>
+<h2>订阅节点</h2>
+<p class="note">复制下面的链接，粘贴到小火箭里就能加节点。</p>
+<div class="node"><b>sean-edge</b><code>vless://5e23c652-cfd3-4eae-8ef0-f23552913be6@sean-edge-2026.pages.dev:443?encryption=none&security=tls&sni=sean-edge-2026.pages.dev&type=ws&host=sean-edge-2026.pages.dev&path=%2F5e23c652-cfd3-4eae-8ef0-f23552913be6#sean-edge</code><button onclick="cp(this)">复制</button></div>
+<div class="node"><b>sean-edge-02</b><code>vless://3568cb36-0158-4c88-af47-f21aee5d628b@sean-edge-02.pages.dev:443?encryption=none&security=tls&sni=sean-edge-02.pages.dev&type=ws&host=sean-edge-02.pages.dev&path=%2F3568cb36-0158-4c88-af47-f21aee5d628b#sean-edge-02</code><button onclick="cp(this)">复制</button></div>
+<div class="node"><b>sean-edge-03</b><code>vless://b4e8e7dc-503f-4e0a-b003-1b601511756b@sean-edge-03.pages.dev:443?encryption=none&security=tls&sni=sean-edge-03.pages.dev&type=ws&host=sean-edge-03.pages.dev&path=%2Fb4e8e7dc-503f-4e0a-b003-1b601511756b#sean-edge-03</code><button onclick="cp(this)">复制</button></div>
+<div class="node"><b>Cloady（主节点）</b><code>vless://431212dd-dea9-49a7-921d-87ee17282826@sean-xray-suga-lwla3twc-workspace-apxs96.cloady.io:443?encryption=none&security=tls&sni=sean-xray-suga-lwla3twc-workspace-apxs96.cloady.io&type=ws&path=%2Fstream#Cloady-VLESS</code><button onclick="cp(this)">复制</button></div>
+<p class="note">订阅链接（粘到小火箭的订阅里也能用）：https://sean-sub.pages.dev/sub.txt 、https://sean-sub.pages.dev/cloady-sub.txt；Clash 配置：https://sean-sub.pages.dev/clash.yaml</p>
 
 <h2>网站</h2>
 <div class="grid">
@@ -57,5 +61,8 @@ h2{font-size:18px;margin:28px 0 10px;border-bottom:1px solid #eee;padding-bottom
 </div>
 
 <p class="note">原版导航页：https://leisean.alwaysdata.net/ 。两边内容同步更新，改了原版记得同步改这里。</p>
+<script>
+function cp(btn){var t=btn.parentElement.querySelector('code').innerText;navigator.clipboard.writeText(t).then(function(){btn.innerText='已复制';setTimeout(function(){btn.innerText='复制';},1500);});}
+</script>
 </body>
 </html>
